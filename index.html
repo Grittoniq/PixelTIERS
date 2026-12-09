@@ -1,90 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIXEL TIERS</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0c12;color:#eee;font-family:Arial,sans-serif}
+header{height:75px;background:#141520;border-bottom:1px solid #292a38;display:flex;align-items:center;justify-content:space-between;padding:0 7%}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px}
+.logo span{color:#a879ff}
+nav{display:flex;gap:25px}
+nav a{color:#aaa;text-decoration:none;font-size:14px}
+nav a:hover{color:#b88cff}
+.hero{text-align:center;padding:75px 15px 55px}
+.tag{color:#b88cff;letter-spacing:3px;font-size:12px}
+h1{font-size:52px;margin:15px 0}
+h1 span{color:#a879ff}
+.hero p{color:#9293a5}
+.button{display:inline-block;margin-top:25px;background:#9762ee;color:white;padding:13px 25px;border-radius:7px;text-decoration:none;font-weight:bold}
+.container{max-width:1100px;margin:auto;padding:20px}
+.title{font-size:23px;margin:30px 0 18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.stat,.panel{background:#151621;border:1px solid #292a3c;border-radius:10px;padding:22px}
+.stat h2{color:#b58aff;font-size:27px}
+.stat p{color:#88899b;font-size:13px;margin-top:7px}
+.controls{display:flex;gap:12px;margin-bottom:18px}
+input,select{background:#151621;color:white;border:1px solid #34354a;border-radius:7px;padding:13px;outline:none}
+input{flex:1;min-width:0}
+select{width:160px}
+.table-wrap{overflow-x:auto;border:1px solid #292a3c;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:550px;background:#151621}
+th,td{text-align:left;padding:17px;border-bottom:1px solid #292a38}
+th{font-size:12px;color:#9293a5;text-transform:uppercase}
+td{font-size:14px}
+.tier{background:#633da1;padding:6px 10px;border-radius:5px;font-weight:bold}
+.empty{text-align:center;color:#888;padding:30px}
+footer{text-align:center;padding:40px;color:#666;font-size:13px}
+#status{color:#999;font-size:13px;margin-top:12px}
+@media(max-width:650px){
+header{padding:0 15px}
+nav{gap:10px}
+nav a{font-size:11px}
+.logo{font-size:17px}
+h1{font-size:38px}
+.stats{grid-template-columns:1fr}
+.controls{flex-direction:column}
+select{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">PIXEL <span>TIERS</span></div>
+ <nav>
+  <a href="#">Home</a>
+  <a href="#rankings">Rankings</a>
+  <a href="#tiers">Tiers</a>
+  <a href="#about">About</a>
+ </nav>
+</header>
+
+<section class="hero">
+ <div class="tag">MINECRAFT PVP RANKING NETWORK</div>
+ <h1>PIXEL <span>TIERS</span></h1>
+ <p>Compete. Improve. Earn your place.</p>
+ <a class="button" href="#rankings">View Rankings</a>
+</section>
+
+<main class="container">
+
+ <h2 class="title">Network Statistics</h2>
+ <div class="stats">
+  <div class="stat">
+   <h2 id="playerCount">0</h2>
+   <p>Registered Players</p>
+  </div>
+  <div class="stat">
+   <h2>10</h2>
+   <p>Available Tiers</p>
+  </div>
+  <div class="stat">
+   <h2>0</h2>
+   <p>Completed Tests</p>
+  </div>
+ </div>
+
+ <section id="rankings">
+  <h2 class="title">Player Rankings</h2>
+  <div class="controls">
+   <input id="search" placeholder="Search Minecraft player...">
+   <select id="tierFilter">
+    <option value="all">All tiers</option>
+    <option>HT1</option><option>HT2</option>
+    <option>HT3</option><option>HT4</option>
+    <option>HT5</option><option>LT1</option>
+    <option>LT2</option><option>LT3</option>
+    <option>LT4</option><option>LT5</option>
+   </select>
+  </div>
+
+  <div class="table-wrap">
+   <table>
+    <thead>
+     <tr>
+      <th>#</th>
+      <th>Player</th>
+      <th>Tier</th>
+      <th>Gamemode</th>
+      <th>Points</th>
+     </tr>
+    </thead>
+    <tbody id="players">
+     <tr><td colspan="5" class="empty">Loading players...</td></tr>
+    </tbody>
+   </table>
+  </div>
+  <p id="status">Connecting to PIXEL TIERS database...</p>
+ </section>
+
+ <section id="tiers">
+  <h2 class="title">Tier System</h2>
+  <div class="panel">
+   <p>HT1 – HT2 – HT3 – HT4 – HT5</p>
+   <br>
+   <p>LT1 – LT2 – LT3 – LT4 – LT5</p>
+  </div>
+ </section>
+
+ <section id="about">
+  <h2 class="title">About PIXEL TIERS</h2>
+  <div class="panel">
+   <p style="color:#aaa;line-height:1.8">
+    PIXEL TIERS is a Minecraft PvP ranking network.
+    Compete, improve your skills and earn your rank.
+   </p>
+  </div>
+ </section>
+
+</main>
+
+<footer>© 2026 PIXEL TIERS · Minecraft PvP Ranking Network</footer>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
 
+<script>
 const playersBody = document.getElementById("players");
 const searchInput = document.getElementById("search");
 const tierFilter = document.getElementById("tierFilter");
+const statusText = document.getElementById("status");
 
 let players = [];
 
 async function loadPlayers() {
-  playersBody.innerHTML =
-    '<tr><td colspan="4">Loading players...</td></tr>';
+ try {
+  statusText.textContent = "Loading rankings...";
 
   const { data, error } = await supabaseClient
-    .from("player_rankings")
-    .select(`
-      points,
-      players(minecraft_username),
-      game_modes(name),
-      pvp_tiers(tier_code, sort_order)
-    `);
+   .from("player_rankings")
+   .select(`
+    points,
+    players(minecraft_username),
+    game_modes(name),
+    pvp_tiers(tier_code, sort_order)
+   `);
 
-  if (error) {
-    console.error(error);
-    playersBody.innerHTML =
-      '<tr><td colspan="4">Could not load rankings.</td></tr>';
-    return;
-  }
+  if (error) throw error;
 
   players = (data || [])
-    .filter(p => p.players && p.pvp_tiers && p.game_modes)
-    .sort((a, b) =>
-      a.pvp_tiers.sort_order - b.pvp_tiers.sort_order
-    );
+   .filter(p => p.players && p.game_modes && p.pvp_tiers)
+   .sort((a,b) =>
+    a.pvp_tiers.sort_order - b.pvp_tiers.sort_order
+   );
 
+  statusText.textContent = "Database connected successfully.";
   renderPlayers();
+
+ } catch(error) {
+  console.error(error);
+  statusText.textContent = "Database error: " + error.message;
+  playersBody.innerHTML =
+   '<tr><td colspan="5" class="empty">Could not load rankings.</td></tr>';
+ }
 }
 
 function renderPlayers() {
-  const query = searchInput.value.toLowerCase();
-  const selectedTier = tierFilter.value;
+ const query = searchInput.value.toLowerCase();
+ const selectedTier = tierFilter.value;
 
-  const filtered = players.filter(p =>
-    p.players.minecraft_username.toLowerCase().includes(query) &&
-    (selectedTier === "all" ||
-      p.pvp_tiers.tier_code === selectedTier)
-  );
+ const filtered = players.filter(p =>
+  p.players.minecraft_username.toLowerCase().includes(query) &&
+  (selectedTier === "all" ||
+   p.pvp_tiers.tier_code === selectedTier)
+ );
 
-  document.getElementById("playerCount").textContent =
-    new Set(players.map(p => p.players.minecraft_username)).size;
+ document.getElementById("playerCount").textContent =
+  new Set(players.map(p =>
+   p.players.minecraft_username
+  )).size;
 
-  playersBody.innerHTML = "";
+ playersBody.innerHTML = "";
 
-  if (!filtered.length) {
-    playersBody.innerHTML =
-      '<tr><td colspan="4">No ranked players yet.</td></tr>';
-    return;
-  }
+ if (!filtered.length) {
+  playersBody.innerHTML =
+   '<tr><td colspan="5" class="empty">No ranked players yet.</td></tr>';
+  return;
+ }
 
-  filtered.forEach((p, index) => {
-    const row = document.createElement("tr");
+ filtered.forEach((p,index) => {
+  const row = document.createElement("tr");
 
-    const values = [
-      index + 1,
-      p.players.minecraft_username,
-      p.pvp_tiers.tier_code,
-      p.game_modes.name
-    ];
+  const values = [
+   index + 1,
+   p.players.minecraft_username,
+   p.pvp_tiers.tier_code,
+   p.game_modes.name,
+   p.points ?? 0
+  ];
 
-    values.forEach((value, i) => {
-      const cell = document.createElement("td");
-      cell.textContent = value;
+  values.forEach((value,i) => {
+   const cell = document.createElement("td");
+   cell.textContent = value;
 
-      if (i === 1) cell.className = "player";
-      if (i === 2) {
-        cell.className = "tier " +
-          p.pvp_tiers.tier_code.toLowerCase();
-      }
+   if(i === 2) cell.className = "tier";
 
-      row.appendChild(cell);
-    });
-
-    playersBody.appendChild(row);
+   row.appendChild(cell);
   });
+
+  playersBody.appendChild(row);
+ });
 }
 
-searchInput.addEventListener("input", renderPlayers);
-tierFilter.addEventListener("change", renderPlayers);
+searchInput.addEventListener("input",renderPlayers);
+tierFilter.addEventListener("change",renderPlayers);
 
 loadPlayers();
+</script>
+
+</body>
+</html>
