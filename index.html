@@ -4,318 +4,602 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
 <title>PIXEL TIERS | Minecraft PvP Rankings</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<style>
 :root {
- --bg:#080b12;
- --surface:#101622;
- --surface2:#151e2c;
- --border:#202c3d;
- --text:#edf2fa;
- --muted:#8491a5;
- --accent:#8b6cff;
- --blue:#6595ff;
+ --bg:#090b12;
+ --surface:#11141e;
+ --surface2:#171b28;
+ --surface3:#1d2231;
+ --border:#292e40;
+ --text:#f2f3fa;
+ --muted:#9299ae;
+ --purple:#9875ff;
+ --purple2:#7552e8;
+ --green:#51d69b;
+ --red:#ff667e;
+ --gold:#ffc66d;
 }
 
 * {box-sizing:border-box;margin:0;padding:0}
-
-html {scroll-behavior:smooth}
-
+html {scroll-behavior:smooth;scroll-padding-top:90px}
 body {
  background:var(--bg);
  color:var(--text);
  font-family:Inter,Arial,sans-serif;
+ min-height:100vh;
 }
+button,input,select {font:inherit}
+button {cursor:pointer}
+a {color:inherit;text-decoration:none}
+.container {width:min(1240px,94%);margin:auto}
 
-a {text-decoration:none;color:inherit}
-
+/* NAVIGATION */
 header {
- height:76px;
- background:rgba(12,17,27,.96);
+ height:72px;
+ position:sticky;
+ top:0;
+ z-index:50;
+ background:rgba(9,11,18,.94);
+ backdrop-filter:blur(18px);
  border-bottom:1px solid var(--border);
+}
+.nav {
+ height:100%;
+ width:min(1240px,94%);
+ margin:auto;
  display:flex;
  align-items:center;
  justify-content:space-between;
- padding:0 7%;
- position:sticky;
- top:0;
- z-index:100;
- backdrop-filter:blur(15px);
+ gap:25px;
 }
-
 .logo {
- font-size:23px;
+ font-size:21px;
  font-weight:900;
  letter-spacing:-1px;
+ white-space:nowrap;
 }
-
-.logo span {color:var(--accent)}
-
-nav {display:flex;gap:30px}
-
-nav a {
+.logo span {color:var(--purple)}
+.nav-links {display:flex;align-items:center;gap:27px}
+.nav-links a {
+ font-size:12px;
+ font-weight:700;
  color:var(--muted);
- font-size:13px;
- font-weight:600;
  transition:.2s;
 }
+.nav-links a:hover,.nav-links a.active {color:white}
+.nav-right {display:flex;align-items:center;gap:10px}
+.online {
+ display:flex;
+ align-items:center;
+ gap:8px;
+ font-size:11px;
+ color:var(--muted);
+ font-weight:700;
+}
+.dot {
+ width:7px;height:7px;border-radius:50%;
+ background:var(--green);
+ box-shadow:0 0 10px var(--green);
+}
 
-nav a:hover,nav a.active {color:white}
-
+/* HERO */
 .hero {
- padding:95px 20px 85px;
+ position:relative;
+ overflow:hidden;
  text-align:center;
+ padding:95px 20px 82px;
  background:
- radial-gradient(ellipse at 50% 0%,rgba(115,86,255,.19),transparent 65%),
- linear-gradient(180deg,#0e1422,#080b12);
+ radial-gradient(ellipse at 50% 0%,rgba(139,101,255,.22),transparent 62%),
+ linear-gradient(180deg,#121323 0%,#090b12 100%);
  border-bottom:1px solid var(--border);
 }
-
-.tag {
- color:#a895ff;
- font-size:11px;
+.hero:before {
+ content:"";
+ position:absolute;
+ width:500px;height:300px;
+ left:50%;top:-220px;
+ transform:translateX(-50%);
+ background:var(--purple);
+ filter:blur(150px);
+ opacity:.15;
+}
+.hero-content {position:relative;z-index:1}
+.eyebrow {
+ display:inline-flex;
+ align-items:center;
+ gap:9px;
+ padding:8px 13px;
+ border:1px solid #55438b;
+ border-radius:5px;
+ background:rgba(130,94,255,.09);
+ color:#c4b4ff;
+ font-size:10px;
  font-weight:800;
- letter-spacing:3px;
+ letter-spacing:2px;
 }
-
 .hero h1 {
- font-size:66px;
+ margin:24px 0 13px;
+ font-size:clamp(43px,8vw,76px);
+ line-height:1;
  font-weight:900;
- letter-spacing:-3px;
- margin:19px 0 12px;
+ letter-spacing:-4px;
 }
-
-.hero h1 span {color:var(--accent)}
-
+.hero h1 span {
+ color:var(--purple);
+ text-shadow:0 0 35px rgba(152,117,255,.3);
+}
 .hero p {
  color:var(--muted);
- font-size:15px;
+ font-size:14px;
+ line-height:1.7;
 }
-
-.button {
- display:inline-block;
+.hero-actions {
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:12px;
  margin-top:30px;
- padding:14px 27px;
- background:var(--accent);
- color:white;
- border-radius:7px;
- font-size:13px;
+}
+.btn {
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:9px;
+ border:1px solid transparent;
+ border-radius:6px;
+ padding:13px 20px;
+ font-size:11px;
  font-weight:800;
  transition:.2s;
 }
-
-.button:hover {
- transform:translateY(-2px);
- background:#a08aff;
+.btn-primary {background:var(--purple);color:white}
+.btn-primary:hover {background:#aa91ff;transform:translateY(-2px)}
+.btn-secondary {
+ background:rgba(255,255,255,.04);
+ border-color:var(--border);
+ color:white;
 }
+.btn-secondary:hover {background:var(--surface3)}
 
-.container {
- max-width:1200px;
- margin:auto;
- padding:35px 24px;
+/* GENERAL */
+main {padding-bottom:60px}
+.section {margin-top:42px}
+.section-heading {
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ gap:15px;
+ margin-bottom:18px;
 }
-
-.section-title {
- font-size:20px;
- font-weight:800;
- margin:38px 0 20px;
- letter-spacing:-.5px;
+.section-heading h2 {
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:-.6px;
 }
-
-.section-subtitle {
+.section-heading p {
  color:var(--muted);
- font-size:12px;
- margin-top:-13px;
- margin-bottom:20px;
+ font-size:11px;
+ margin-top:6px;
+ line-height:1.6;
+}
+.section-label {
+ color:var(--purple);
+ font-size:9px;
+ font-weight:900;
+ letter-spacing:2px;
+ margin-bottom:8px;
 }
 
+/* STATS */
 .stats {
  display:grid;
  grid-template-columns:repeat(3,1fr);
- gap:17px;
+ gap:14px;
 }
-
 .stat {
- background:linear-gradient(145deg,#141d2b,#101622);
+ background:linear-gradient(145deg,#171b29,#11141e);
  border:1px solid var(--border);
- border-radius:10px;
- padding:23px;
- transition:.2s;
-}
-
-.stat:hover {
- border-color:#6550b8;
- transform:translateY(-2px);
-}
-
-.stat h2 {
- font-size:29px;
- font-weight:900;
- color:#a58dff;
-}
-
-.stat p {
- margin-top:8px;
- font-size:12px;
- color:var(--muted);
- font-weight:600;
-}
-
-.panel {
- background:var(--surface);
- border:1px solid var(--border);
- border-radius:10px;
+ border-radius:8px;
+ padding:22px;
+ position:relative;
  overflow:hidden;
 }
-
-.controls {
- display:flex;
- gap:12px;
- margin-bottom:15px;
+.stat:after {
+ content:"";
+ position:absolute;
+ width:90px;height:90px;
+ right:-35px;top:-35px;
+ background:var(--purple);
+ filter:blur(55px);
+ opacity:.17;
 }
-
-input,select {
- background:#111a28;
- color:white;
- border:1px solid var(--border);
- border-radius:7px;
- padding:13px 15px;
- font-family:inherit;
- font-size:13px;
- outline:none;
-}
-
-input {flex:1;min-width:0}
-
-input:focus,select:focus {
- border-color:var(--accent);
-}
-
-select {width:160px}
-
-.table-wrap {
- overflow-x:auto;
-}
-
-table {
- width:100%;
- border-collapse:collapse;
- min-width:600px;
-}
-
-th {
- padding:16px 19px;
- text-align:left;
- font-size:10px;
+.stat-top {
  color:var(--muted);
+ font-size:10px;
+ font-weight:800;
  letter-spacing:1px;
- text-transform:uppercase;
- background:#131c2a;
+}
+.stat-number {
+ margin-top:13px;
+ font-size:30px;
+ font-weight:900;
+ letter-spacing:-1px;
+}
+.stat-foot {
+ margin-top:6px;
+ color:var(--muted);
+ font-size:10px;
 }
 
-td {
- padding:17px 19px;
- border-top:1px solid var(--border);
+/* GAMEMODES */
+.modes {
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:13px;
+}
+.mode-card {
+ text-align:left;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:19px;
+ color:white;
+ transition:.2s;
+ min-width:0;
+}
+.mode-card:hover,.mode-card.selected {
+ border-color:var(--purple);
+ background:linear-gradient(145deg,#211c37,#11141e);
+ transform:translateY(-2px);
+}
+.mode-icon {
+ width:37px;height:37px;
+ display:grid;place-items:center;
+ border-radius:7px;
+ background:#28213e;
+ color:#c3afff;
+ font-size:17px;
+ font-weight:900;
+ margin-bottom:16px;
+}
+.mode-card strong {
+ display:block;
  font-size:13px;
- font-weight:600;
-}
-
-tbody tr {transition:.15s}
-
-tbody tr:hover {background:#182337}
-
-.rank-number {color:var(--muted)}
-
-.player-name {font-weight:800}
-
-.tier {
- display:inline-block;
- padding:5px 10px;
- border-radius:5px;
- background:#493b82;
- color:#d5c7ff;
- font-size:11px;
  font-weight:900;
 }
-
-.empty {
- text-align:center;
+.mode-card small {
+ display:block;
+ margin-top:6px;
  color:var(--muted);
- padding:35px;
+ font-size:10px;
 }
 
-#status {
- padding:15px 18px;
- color:var(--muted);
- font-size:11px;
- border-top:1px solid var(--border);
-}
-
-.tier-grid {
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:12px;
-}
-
-.tier-card {
+/* LEADERBOARD */
+.leaderboard {
  background:var(--surface);
  border:1px solid var(--border);
  border-radius:9px;
- text-align:center;
- padding:19px 10px;
- transition:.2s;
+ overflow:hidden;
 }
-
-.tier-card:hover {
- transform:translateY(-3px);
- border-color:var(--accent);
+.board-top {
+ padding:17px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:12px;
+ border-bottom:1px solid var(--border);
 }
-
-.tier-card strong {
- font-size:20px;
+.board-top strong {font-size:12px}
+.board-top span {font-size:10px;color:var(--muted)}
+.filters {
+ display:grid;
+ grid-template-columns:minmax(150px,1fr) 170px 190px;
+ gap:10px;
+ padding:15px;
+ border-bottom:1px solid var(--border);
+}
+.field {
+ width:100%;
+ background:#0d111b;
+ color:white;
+ border:1px solid var(--border);
+ border-radius:6px;
+ padding:12px 13px;
+ outline:none;
+ font-size:11px;
+ min-width:0;
+}
+.field:focus {border-color:var(--purple)}
+.field option {background:#11141e}
+.table-scroll {overflow-x:auto}
+table {
+ width:100%;
+ min-width:700px;
+ border-collapse:collapse;
+}
+th {
+ background:#151927;
+ color:var(--muted);
+ font-size:9px;
+ letter-spacing:1px;
+ text-transform:uppercase;
+ text-align:left;
+ padding:15px 17px;
+}
+td {
+ padding:13px 17px;
+ border-top:1px solid #242a39;
+ font-size:11px;
+ font-weight:600;
+}
+tbody tr {transition:.15s}
+tbody tr:hover {background:#191e2d}
+.rank {color:var(--muted);font-weight:800}
+.player-cell {
+ display:flex;
+ align-items:center;
+ gap:11px;
+ min-width:160px;
+}
+.avatar {
+ width:35px;height:35px;
+ image-rendering:pixelated;
+ border-radius:5px;
+ background:#252a39;
+ flex-shrink:0;
+}
+.player-name {
+ font-weight:800;
+ color:white;
+}
+.player-sub {
  display:block;
- margin-bottom:6px;
+ margin-top:4px;
+ color:var(--muted);
+ font-size:9px;
 }
-
-.tier-card span {
+.tier {
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ min-width:43px;
+ padding:6px 9px;
+ border-radius:4px;
  font-size:10px;
- color:var(--muted);
+ font-weight:900;
 }
-
-.tier-card.ht strong {color:#ffbd61}
-.tier-card.lt strong {color:#7cbdff}
-
-.about {
- padding:25px;
- line-height:1.9;
- color:var(--muted);
- font-size:13px;
+.HT1 {background:#693c31;color:#ffb48e}
+.HT2 {background:#653b37;color:#ffaaa0}
+.HT3 {background:#5b3b57;color:#e9a8e8}
+.HT4 {background:#4b4074;color:#c4b5ff}
+.HT5 {background:#354a79;color:#a9c5ff}
+.LT1 {background:#315c72;color:#a4e1ff}
+.LT2 {background:#315d61;color:#a0e6dc}
+.LT3 {background:#386047;color:#a9e7ae}
+.LT4 {background:#5b6134;color:#e4e89a}
+.LT5 {background:#66502e;color:#f5d18e}
+.points {font-weight:900;color:#c5b4ff}
+.view-button {
+ background:#242039;
+ border:1px solid #403565;
+ color:#c8b9ff;
+ padding:8px 11px;
+ border-radius:5px;
+ font-size:9px;
+ font-weight:800;
 }
-
-footer {
- margin-top:50px;
- padding:30px 15px;
+.view-button:hover {background:#382c5e}
+.empty {
  text-align:center;
+ padding:40px 15px;
+ color:var(--muted);
+ font-size:12px;
+}
+#status {
+ padding:13px 16px;
  border-top:1px solid var(--border);
  color:var(--muted);
- font-size:11px;
+ font-size:10px;
 }
 
-@media(max-width:700px) {
- header {padding:0 16px;height:65px}
- nav {gap:12px}
- nav a {font-size:10px}
- .logo {font-size:17px}
+/* TIERS */
+.tier-grid {
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:10px;
+}
+.tier-card {
+ padding:17px 8px;
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:7px;
+ text-align:center;
+ transition:.2s;
+}
+.tier-card:hover {transform:translateY(-3px);border-color:var(--purple)}
+.tier-card strong {display:block;font-size:19px;font-weight:900}
+.tier-card small {
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+ margin-top:6px;
+}
+.tier-card .tier-points {
+ color:#c4b4ff;
+ font-size:10px;
+ font-weight:800;
+ margin-top:9px;
+}
+
+/* INFO */
+.info-grid {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.info-card {
+ background:var(--surface);
+ border:1px solid var(--border);
+ border-radius:8px;
+ padding:22px;
+}
+.info-card h3 {font-size:13px;margin-bottom:10px}
+.info-card p {
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.9;
+}
+.info-card .info-icon {
+ color:var(--purple);
+ font-size:20px;
+ margin-bottom:13px;
+}
+.notice {
+ margin-top:15px;
+ border:1px solid #55438b;
+ background:rgba(139,101,255,.07);
+ color:#c6b8ff;
+ border-radius:7px;
+ padding:15px;
+ font-size:11px;
+ line-height:1.8;
+}
+
+/* PROFILE MODAL */
+.modal-backdrop {
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:100;
+ background:rgba(0,0,0,.78);
+ backdrop-filter:blur(7px);
+ align-items:center;
+ justify-content:center;
+ padding:18px;
+}
+.modal-backdrop.open {display:flex}
+.modal {
+ width:min(510px,100%);
+ background:#141824;
+ border:1px solid #34364d;
+ border-radius:10px;
+ overflow:hidden;
+ box-shadow:0 20px 80px #0009;
+}
+.modal-banner {
+ height:105px;
+ background:
+ radial-gradient(ellipse at 50% 0%,rgba(151,111,255,.45),transparent 75%),
+ #191a2b;
+}
+.modal-content {padding:0 22px 22px}
+.profile-avatar {
+ width:76px;height:76px;
+ image-rendering:pixelated;
+ background:#292d3c;
+ border:4px solid #141824;
+ border-radius:9px;
+ margin-top:-39px;
+}
+.modal-head {
+ display:flex;
+ align-items:end;
+ justify-content:space-between;
+ gap:10px;
+}
+.modal-head h2 {font-size:19px;margin-top:12px}
+.close-modal {
+ background:#272b3a;
+ color:white;
+ border:0;
+ border-radius:5px;
+ padding:8px 11px;
+ font-size:12px;
+}
+.profile-subtitle {
+ color:var(--muted);
+ font-size:10px;
+ margin-top:5px;
+}
+.profile-stats {
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:20px;
+}
+.profile-stat {
+ background:#1b2030;
+ border:1px solid var(--border);
+ border-radius:6px;
+ padding:13px;
+}
+.profile-stat small {
+ display:block;
+ color:var(--muted);
+ font-size:9px;
+}
+.profile-stat strong {
+ display:block;
+ margin-top:7px;
+ font-size:18px;
+}
+.profile-list {margin-top:20px}
+.profile-list h3 {font-size:11px;margin-bottom:10px}
+.profile-mode {
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:11px 0;
+ border-top:1px solid var(--border);
+ font-size:10px;
+}
+.profile-mode span:last-child {color:#c6b6ff;font-weight:900}
+
+/* FOOTER */
+footer {
+ border-top:1px solid var(--border);
+ padding:28px 15px;
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+}
+.footer-logo {font-weight:900;color:white;margin-bottom:8px}
+.footer-logo span {color:var(--purple)}
+
+@media(max-width:760px) {
+ .nav {width:94%}
+ .nav-links {gap:13px}
+ .nav-links a {font-size:10px}
+ .online {display:none}
  .hero {padding:75px 15px}
- .hero h1 {font-size:43px}
- .stats {grid-template-columns:1fr}
- .container {padding:20px 14px}
- .controls {flex-direction:column}
- select {width:100%}
+ .hero h1 {letter-spacing:-2px}
+ .stats {gap:9px}
+ .stat {padding:16px}
+ .stat-number {font-size:24px}
+ .modes {grid-template-columns:1fr}
+ .mode-card {display:flex;align-items:center;gap:13px;padding:13px}
+ .mode-icon {margin:0}
+ .filters {grid-template-columns:1fr 1fr}
+ .filters input {grid-column:1/-1}
  .tier-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:430px) {
+ .logo {font-size:17px}
+ .nav-links {gap:9px}
+ .nav-links a {font-size:9px}
+ .stats {grid-template-columns:1fr}
+ .stat {padding:14px}
+ .stat-number {margin-top:7px}
+ .section-heading h2 {font-size:17px}
+ .info-grid {grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -323,131 +607,260 @@ footer {
 <body>
 
 <header>
- <a href="#" class="logo">PIXEL <span>TIERS</span></a>
- <nav>
-  <a href="#" class="active">Home</a>
-  <a href="#rankings">Rankings</a>
-  <a href="#tiers">Tiers</a>
-  <a href="#about">About</a>
- </nav>
+ <div class="nav">
+  <a class="logo" href="#">PIXEL <span>TIERS</span></a>
+
+  <nav class="nav-links">
+   <a href="#" class="active">Home</a>
+   <a href="#rankings">Rankings</a>
+   <a href="#gamemodes">Gamemodes</a>
+   <a href="#tiers">Tiers</a>
+   <a href="#testing">Testing</a>
+  </nav>
+
+  <div class="nav-right">
+   <div class="online"><span class="dot"></span> NETWORK</div>
+  </div>
+ </div>
 </header>
 
 <section class="hero">
- <div class="tag">MINECRAFT PVP RANKING NETWORK</div>
- <h1>PIXEL <span>TIERS</span></h1>
- <p>Compete. Improve. Earn your place.</p>
- <a href="#rankings" class="button">VIEW LEADERBOARD →</a>
+ <div class="hero-content">
+  <div class="eyebrow">✦ MINECRAFT PVP RANKING NETWORK</div>
+  <h1>PIXEL <span>TIERS</span></h1>
+  <p>Compete with the best. Prove your skill. Earn your tier.</p>
+  <div class="hero-actions">
+   <a href="#rankings" class="btn btn-primary">VIEW RANKINGS ↗</a>
+   <a href="#gamemodes" class="btn btn-secondary">EXPLORE GAMEMODES</a>
+  </div>
+ </div>
 </section>
 
 <main class="container">
 
- <h2 class="section-title">Network Overview</h2>
-
- <div class="stats">
-  <div class="stat">
-   <h2 id="playerCount">0</h2>
-   <p>REGISTERED PLAYERS</p>
+ <section class="section">
+  <div class="section-heading">
+   <div>
+    <div class="section-label">NETWORK STATISTICS</div>
+    <h2>Network Overview</h2>
+    <p>Current statistics from the PIXEL TIERS database.</p>
+   </div>
   </div>
 
-  <div class="stat">
-   <h2>10</h2>
-   <p>AVAILABLE TIERS</p>
+  <div class="stats">
+   <div class="stat">
+    <div class="stat-top">REGISTERED PLAYERS</div>
+    <div class="stat-number" id="playerCount">—</div>
+    <div class="stat-foot">Players in the rankings</div>
+   </div>
+   <div class="stat">
+    <div class="stat-top">RANKED ENTRIES</div>
+    <div class="stat-number" id="rankingCount">—</div>
+    <div class="stat-foot">Gamemode rankings</div>
+   </div>
+   <div class="stat">
+    <div class="stat-top">GAMEMODES</div>
+    <div class="stat-number" id="modeCount">3</div>
+    <div class="stat-foot">Available competitions</div>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="gamemodes">
+  <div class="section-heading">
+   <div>
+    <div class="section-label">COMPETITIVE MODES</div>
+    <h2>Gamemodes</h2>
+    <p>Choose a gamemode to view its player rankings.</p>
+   </div>
   </div>
 
-  <div class="stat">
-   <h2>0</h2>
-   <p>COMPLETED TESTS</p>
+  <div class="modes">
+   <button class="mode-card" data-mode="diamond-spear">
+    <span class="mode-icon">⚔</span>
+    <span>
+     <strong>Diamond Spear</strong>
+     <small>View Diamond Spear rankings →</small>
+    </span>
+   </button>
+
+   <button class="mode-card" data-mode="iron-sword">
+    <span class="mode-icon">✦</span>
+    <span>
+     <strong>Iron Sword</strong>
+     <small>View Iron Sword rankings →</small>
+    </span>
+   </button>
+
+   <button class="mode-card" data-mode="moneysmp">
+    <span class="mode-icon">◆</span>
+    <span>
+     <strong>MoneySMP</strong>
+     <small>View MoneySMP rankings →</small>
+    </span>
+   </button>
   </div>
- </div>
+ </section>
 
- <section id="rankings">
-  <h2 class="section-title">Player Rankings</h2>
-  <p class="section-subtitle">
-   Explore the best players in the PIXEL TIERS network.
-  </p>
-
-  <div class="controls">
-   <input id="search" placeholder="Search player...">
-
-   <select id="tierFilter">
-    <option value="all">All tiers</option>
-    <option>HT1</option><option>HT2</option>
-    <option>HT3</option><option>HT4</option>
-    <option>HT5</option><option>LT1</option>
-    <option>LT2</option><option>LT3</option>
-    <option>LT4</option><option>LT5</option>
-   </select>
+ <section class="section" id="rankings">
+  <div class="section-heading">
+   <div>
+    <div class="section-label">PLAYER LEADERBOARD</div>
+    <h2>Player Rankings</h2>
+    <p>Discover the top-ranked players in the network.</p>
+   </div>
   </div>
 
-  <div class="panel">
+  <div class="leaderboard">
+   <div class="board-top">
+    <strong>✦ LEADERBOARD</strong>
+    <span id="boardDescription">Overall rankings</span>
+   </div>
 
    <div class="filters">
-    <select id="gamemodeFilter">
+    <input class="field" id="search" placeholder="Search Minecraft username...">
+
+    <select class="field" id="gamemodeFilter">
      <option value="all">All Gamemodes</option>
      <option value="diamond-spear">Diamond Spear</option>
      <option value="iron-sword">Iron Sword</option>
      <option value="moneysmp">MoneySMP</option>
     </select>
+
+    <select class="field" id="tierFilter">
+     <option value="all">All Tiers</option>
+     <option>HT1</option><option>HT2</option>
+     <option>HT3</option><option>HT4</option>
+     <option>HT5</option><option>LT1</option>
+     <option>LT2</option><option>LT3</option>
+     <option>LT4</option><option>LT5</option>
+    </select>
    </div>
 
-   <div class="table-wrap">
+   <div class="table-scroll">
     <table>
      <thead>
       <tr>
-       <th>Rank</th>
+       <th>Position</th>
        <th>Player</th>
-       <th>Tier</th>
-       <th>Gamemode</th>
+       <th>Best Tier</th>
+       <th>Rankings</th>
        <th>Points</th>
+       <th>Profile</th>
       </tr>
      </thead>
-
      <tbody id="players">
-      <tr>
-       <td colspan="5" class="empty">Loading players...</td>
-      </tr>
+      <tr><td colspan="6" class="empty">Loading rankings...</td></tr>
      </tbody>
     </table>
    </div>
 
-   <p id="status">Connecting to PIXEL TIERS database...</p>
+   <div id="status">Connecting to PIXEL TIERS database...</div>
   </div>
  </section>
 
- <section id="tiers">
-  <h2 class="section-title">Tier System</h2>
-  <p class="section-subtitle">
-   Ten competitive tiers across the network.
-  </p>
+ <section class="section" id="tiers">
+  <div class="section-heading">
+   <div>
+    <div class="section-label">RANKING SYSTEM</div>
+    <h2>Tier System</h2>
+    <p>Ten competitive tiers. One goal: reach the top.</p>
+   </div>
+  </div>
 
   <div class="tier-grid">
-   <div class="tier-card ht"><strong>HT1</strong><span>HIGH TIER 1</span></div>
-   <div class="tier-card ht"><strong>HT2</strong><span>HIGH TIER 2</span></div>
-   <div class="tier-card ht"><strong>HT3</strong><span>HIGH TIER 3</span></div>
-   <div class="tier-card ht"><strong>HT4</strong><span>HIGH TIER 4</span></div>
-   <div class="tier-card ht"><strong>HT5</strong><span>HIGH TIER 5</span></div>
-   <div class="tier-card lt"><strong>LT1</strong><span>LOW TIER 1</span></div>
-   <div class="tier-card lt"><strong>LT2</strong><span>LOW TIER 2</span></div>
-   <div class="tier-card lt"><strong>LT3</strong><span>LOW TIER 3</span></div>
-   <div class="tier-card lt"><strong>LT4</strong><span>LOW TIER 4</span></div>
-   <div class="tier-card lt"><strong>LT5</strong><span>LOW TIER 5</span></div>
+   <div class="tier-card"><strong class="HT1">HT1</strong><small>HIGH TIER 1</small><div class="tier-points">60 POINTS</div></div>
+   <div class="tier-card"><strong class="HT2">HT2</strong><small>HIGH TIER 2</small><div class="tier-points">30 POINTS</div></div>
+   <div class="tier-card"><strong class="HT3">HT3</strong><small>HIGH TIER 3</small><div class="tier-points">10 POINTS</div></div>
+   <div class="tier-card"><strong class="HT4">HT4</strong><small>HIGH TIER 4</small><div class="tier-points">4 POINTS</div></div>
+   <div class="tier-card"><strong class="HT5">HT5</strong><small>HIGH TIER 5</small><div class="tier-points">2 POINTS</div></div>
+   <div class="tier-card"><strong class="LT1">LT1</strong><small>LOW TIER 1</small><div class="tier-points">45 POINTS</div></div>
+   <div class="tier-card"><strong class="LT2">LT2</strong><small>LOW TIER 2</small><div class="tier-points">20 POINTS</div></div>
+   <div class="tier-card"><strong class="LT3">LT3</strong><small>LOW TIER 3</small><div class="tier-points">6 POINTS</div></div>
+   <div class="tier-card"><strong class="LT4">LT4</strong><small>LOW TIER 4</small><div class="tier-points">3 POINTS</div></div>
+   <div class="tier-card"><strong class="LT5">LT5</strong><small>LOW TIER 5</small><div class="tier-points">1 POINT</div></div>
   </div>
  </section>
 
- <section id="about">
-  <h2 class="section-title">About PIXEL TIERS</h2>
-  <div class="panel about">
-   PIXEL TIERS is a Minecraft PvP ranking network.
-   Compete against other players, improve your skills
-   and earn your place among the best.
+ <section class="section" id="testing">
+  <div class="section-heading">
+   <div>
+    <div class="section-label">BECOME A RANKED PLAYER</div>
+    <h2>Testing System</h2>
+    <p>Get tested and earn your place in the rankings.</p>
+   </div>
+  </div>
+
+  <div class="info-grid">
+   <div class="info-card">
+    <div class="info-icon">⚔</div>
+    <h3>Get Tier Tested</h3>
+    <p>Players can earn their tier by being tested in one of the available PIXEL TIERS gamemodes. Your result can then be added to the leaderboard.</p>
+   </div>
+   <div class="info-card">
+    <div class="info-icon">◆</div>
+    <h3>Become a Tester</h3>
+    <p>Testers help evaluate players and maintain competitive rankings across the network. Tester applications and permissions will be managed through the testing system.</p>
+   </div>
+  </div>
+
+  <div class="notice">
+   Testing applications are not connected yet. This section will be connected to the PIXEL TIERS application system in a future update.
+  </div>
+ </section>
+
+ <section class="section">
+  <div class="section-heading">
+   <div>
+    <div class="section-label">ABOUT THE NETWORK</div>
+    <h2>About PIXEL TIERS</h2>
+   </div>
+  </div>
+
+  <div class="info-card">
+   <p>PIXEL TIERS is a Minecraft PvP ranking network built to recognize competitive skill. Players compete across different gamemodes, earn tiers and climb the leaderboard. Our goal is to create a clear and competitive ranking experience for the Minecraft PvP community.</p>
   </div>
  </section>
 
 </main>
 
 <footer>
+ <div class="footer-logo">PIXEL <span>TIERS</span></div>
  © 2026 PIXEL TIERS · MINECRAFT PVP RANKING NETWORK
 </footer>
+
+<!-- PLAYER PROFILE -->
+<div class="modal-backdrop" id="profileModal">
+ <div class="modal">
+  <div class="modal-banner"></div>
+  <div class="modal-content">
+   <div class="modal-head">
+    <div>
+     <img class="profile-avatar" id="profileAvatar" src="" alt="Minecraft avatar">
+     <h2 id="profileName">Player</h2>
+     <div class="profile-subtitle">PIXEL TIERS PLAYER PROFILE</div>
+    </div>
+    <button class="close-modal" id="closeModal">✕ CLOSE</button>
+   </div>
+
+   <div class="profile-stats">
+    <div class="profile-stat">
+     <small>TOTAL POINTS</small>
+     <strong id="profilePoints">0</strong>
+    </div>
+    <div class="profile-stat">
+     <small>RANKED GAMEMODES</small>
+     <strong id="profileModes">0</strong>
+    </div>
+   </div>
+
+   <div class="profile-list">
+    <h3>GAMEMODE RANKINGS</h3>
+    <div id="profileRankings"></div>
+   </div>
+  </div>
+ </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="supabase-config.js"></script>
@@ -456,99 +869,330 @@ footer {
 const playersBody = document.getElementById("players");
 const searchInput = document.getElementById("search");
 const tierFilter = document.getElementById("tierFilter");
+const gamemodeFilter = document.getElementById("gamemodeFilter");
 const statusText = document.getElementById("status");
 
-let players = [];
+const tierPoints = {
+ HT1:60, LT1:45,
+ HT2:30, LT2:20,
+ HT3:10, LT3:6,
+ HT4:4, LT4:3,
+ HT5:2, LT5:1
+};
+
+let rankings = [];
+let playerGroups = [];
+
+function safeText(value) {
+ return String(value ?? "");
+}
+
+function escapeHTML(value) {
+ return safeText(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[char]));
+}
+
+function getPlayerName(row) {
+ return row.players?.minecraft_username || "Unknown";
+}
+
+function getTier(row) {
+ return row.pvp_tiers?.tier_code || "Unranked";
+}
+
+function getPoints(row) {
+ const stored = Number(row.points);
+ if (Number.isFinite(stored) && stored > 0) return stored;
+ return tierPoints[getTier(row)] || 0;
+}
+
+function getAvatar(username) {
+ return "https://mc-heads.net/avatar/" +
+  encodeURIComponent(username) + "/64";
+}
+
+function groupPlayers(rows) {
+ const groups = new Map();
+
+ rows.forEach(row => {
+  const player = row.players;
+  if (!player || !player.id) return;
+
+  if (!groups.has(player.id)) {
+   groups.set(player.id, {
+    id:player.id,
+    username:player.minecraft_username || "Unknown",
+    avatar:player.avatar_url || "",
+    rankings:[],
+    totalPoints:0,
+    bestTier:"Unranked",
+    bestSort:999999
+   });
+  }
+
+  const group = groups.get(player.id);
+  group.rankings.push(row);
+  group.totalPoints += getPoints(row);
+
+  const sort = Number(row.pvp_tiers?.sort_order ?? 999999);
+  if (sort < group.bestSort) {
+   group.bestSort = sort;
+   group.bestTier = getTier(row);
+  }
+ });
+
+ return [...groups.values()].sort((a,b) =>
+  b.totalPoints - a.totalPoints ||
+  a.username.localeCompare(b.username)
+ );
+}
 
 async function loadPlayers() {
  try {
   statusText.textContent = "Loading rankings...";
 
-  const { data, error } = await supabaseClient
+  if (typeof supabaseClient === "undefined") {
+   throw new Error("Supabase client not found. Check supabase-config.js.");
+  }
+
+  const {data,error} = await supabaseClient
    .from("player_rankings")
    .select(`
     points,
-    players(minecraft_username),
-    game_modes(name),
-    pvp_tiers(tier_code, sort_order)
+    players(id,minecraft_username,minecraft_uuid,avatar_url),
+    game_modes(id,name,slug),
+    pvp_tiers(tier_code,sort_order)
    `);
 
   if (error) throw error;
 
-  players = (data || [])
-   .filter(p => p.players && p.game_modes && p.pvp_tiers)
-   .sort((a,b) =>
-    a.pvp_tiers.sort_order - b.pvp_tiers.sort_order
-   );
+  rankings = (data || []).filter(row =>
+   row.players && row.game_modes && row.pvp_tiers
+  );
+
+  playerGroups = groupPlayers(rankings);
+
+  document.getElementById("playerCount").textContent =
+   playerGroups.length;
+
+  document.getElementById("rankingCount").textContent =
+   rankings.length;
+
+  const modes = new Set(rankings.map(row => row.game_modes.slug));
+  document.getElementById("modeCount").textContent =
+   Math.max(3,modes.size);
 
   statusText.textContent = "Database connected successfully.";
   renderPlayers();
 
  } catch(error) {
-  console.error(error);
+  console.error("PIXEL TIERS database error:",error);
+
   statusText.textContent = "Database error: " + error.message;
   playersBody.innerHTML =
-   '<tr><td colspan="5" class="empty">Could not load rankings.</td></tr>';
+   '<tr><td colspan="6" class="empty">Could not load rankings. Check the database connection.</td></tr>';
+
+  document.getElementById("playerCount").textContent = "—";
+  document.getElementById("rankingCount").textContent = "—";
  }
 }
 
 function renderPlayers() {
- const query = searchInput.value.toLowerCase();
+ const query = searchInput.value.trim().toLowerCase();
  const selectedTier = tierFilter.value;
+ const selectedMode = gamemodeFilter.value;
 
- const filtered = players.filter(p =>
-  p.players.minecraft_username.toLowerCase().includes(query) &&
-  (selectedTier === "all" ||
-   p.pvp_tiers.tier_code === selectedTier)
+ let list = [];
+
+ if (selectedMode === "all") {
+  list = playerGroups.map(player => {
+   const matching = player.rankings.filter(row =>
+    selectedTier === "all" ||
+    getTier(row) === selectedTier
+   );
+
+   return {
+    ...player,
+    visibleRankings:matching,
+    visiblePoints:matching.reduce((sum,row) => sum + getPoints(row),0),
+    visibleTier:matching.length
+     ? matching.sort((a,b) =>
+       Number(a.pvp_tiers.sort_order) - Number(b.pvp_tiers.sort_order)
+      )[0].pvp_tiers.tier_code
+     : "Unranked"
+   };
+  }).filter(player => player.visibleRankings.length > 0);
+ } else {
+  list = playerGroups.map(player => {
+   const matching = player.rankings.filter(row =>
+    row.game_modes.slug === selectedMode &&
+    (selectedTier === "all" || getTier(row) === selectedTier)
+   );
+
+   return {
+    ...player,
+    visibleRankings:matching,
+    visiblePoints:matching.reduce((sum,row) => sum + getPoints(row),0),
+    visibleTier:matching.length ? getTier(matching[0]) : "Unranked"
+   };
+  }).filter(player => player.visibleRankings.length > 0);
+ }
+
+ list = list.filter(player =>
+  player.username.toLowerCase().includes(query)
  );
 
- document.getElementById("playerCount").textContent =
-  new Set(players.map(p =>
-   p.players.minecraft_username
-  )).size;
+ list.sort((a,b) =>
+  b.visiblePoints - a.visiblePoints ||
+  a.username.localeCompare(b.username)
+ );
+
+ document.getElementById("boardDescription").textContent =
+  selectedMode === "all"
+   ? "Overall rankings"
+   : gamemodeFilter.options[gamemodeFilter.selectedIndex].text;
 
  playersBody.innerHTML = "";
 
- if (!filtered.length) {
+ if (!list.length) {
   playersBody.innerHTML =
-   '<tr><td colspan="5" class="empty">No ranked players yet.</td></tr>';
+   '<tr><td colspan="6" class="empty">No ranked players found.</td></tr>';
   return;
  }
 
- filtered.forEach((p,index) => {
+ list.forEach((player,index) => {
   const row = document.createElement("tr");
 
-  const values = [
-   index + 1,
-   p.players.minecraft_username,
-   p.pvp_tiers.tier_code,
-   p.game_modes.name,
-   p.points ?? 0
-  ];
+  const rankCell = document.createElement("td");
+  rankCell.className = "rank";
+  rankCell.textContent = "#" + (index + 1);
+  row.appendChild(rankCell);
 
-  values.forEach((value,i) => {
-   const cell = document.createElement("td");
-   cell.textContent = value;
+  const playerCell = document.createElement("td");
+  const playerWrap = document.createElement("div");
+  playerWrap.className = "player-cell";
 
-   if(i === 0) cell.className = "rank-number";
-   if(i === 1) cell.className = "player-name";
-   if(i === 2) cell.innerHTML =
-    '<span class="tier">' +
-    String(value).replace(/[&<>"']/g, c => ({
-     '&':'&amp;','<':'&lt;','>':'&gt;',
-     '"':'&quot;',"'":'&#39;'
-    }[c])) +
-    '</span>';
+  const avatar = document.createElement("img");
+  avatar.className = "avatar";
+  avatar.alt = "";
+  avatar.src = player.avatar || getAvatar(player.username);
+  avatar.onerror = function() {
+   this.src = getAvatar(player.username);
+  };
 
-   row.appendChild(cell);
-  });
+  const nameWrap = document.createElement("div");
+  const name = document.createElement("span");
+  name.className = "player-name";
+  name.textContent = player.username;
+
+  const sub = document.createElement("span");
+  sub.className = "player-sub";
+  sub.textContent = "PIXEL TIERS PLAYER";
+
+  nameWrap.append(name,sub);
+  playerWrap.append(avatar,nameWrap);
+  playerCell.appendChild(playerWrap);
+  row.appendChild(playerCell);
+
+  const tierCell = document.createElement("td");
+  const tier = document.createElement("span");
+  tier.className = "tier " + player.visibleTier;
+  tier.textContent = player.visibleTier;
+  tierCell.appendChild(tier);
+  row.appendChild(tierCell);
+
+  const modeCell = document.createElement("td");
+  modeCell.textContent = selectedMode === "all"
+   ? player.visibleRankings.length + " modes"
+   : player.visibleRankings[0].game_modes.name;
+  row.appendChild(modeCell);
+
+  const pointsCell = document.createElement("td");
+  pointsCell.className = "points";
+  pointsCell.textContent = player.visiblePoints;
+  row.appendChild(pointsCell);
+
+  const actionCell = document.createElement("td");
+  const view = document.createElement("button");
+  view.className = "view-button";
+  view.textContent = "VIEW PROFILE";
+  view.addEventListener("click",() => openProfile(player.id));
+  actionCell.appendChild(view);
+  row.appendChild(actionCell);
 
   playersBody.appendChild(row);
  });
 }
 
+function openProfile(playerId) {
+ const player = playerGroups.find(p => p.id === playerId);
+ if (!player) return;
+
+ document.getElementById("profileName").textContent = player.username;
+ document.getElementById("profileAvatar").src =
+  player.avatar || getAvatar(player.username);
+
+ document.getElementById("profilePoints").textContent =
+  player.totalPoints;
+
+ document.getElementById("profileModes").textContent =
+  player.rankings.length;
+
+ const list = document.getElementById("profileRankings");
+ list.innerHTML = "";
+
+ player.rankings.forEach(row => {
+  const item = document.createElement("div");
+  item.className = "profile-mode";
+
+  const mode = document.createElement("span");
+  mode.textContent = row.game_modes.name;
+
+  const result = document.createElement("span");
+  result.textContent = getTier(row) + " · " + getPoints(row) + " pts";
+
+  item.append(mode,result);
+  list.appendChild(item);
+ });
+
+ document.getElementById("profileModal").classList.add("open");
+}
+
+function closeProfile() {
+ document.getElementById("profileModal").classList.remove("open");
+}
+
 searchInput.addEventListener("input",renderPlayers);
 tierFilter.addEventListener("change",renderPlayers);
+gamemodeFilter.addEventListener("change",renderPlayers);
+
+document.querySelectorAll(".mode-card").forEach(button => {
+ button.addEventListener("click",() => {
+  gamemodeFilter.value = button.dataset.mode;
+  document.querySelectorAll(".mode-card").forEach(card =>
+   card.classList.toggle("selected",card === button)
+  );
+  renderPlayers();
+  document.getElementById("rankings").scrollIntoView({
+   behavior:"smooth"
+  });
+ });
+});
+
+document.getElementById("closeModal").addEventListener("click",closeProfile);
+
+document.getElementById("profileModal").addEventListener("click",event => {
+ if (event.target.id === "profileModal") closeProfile();
+});
+
+document.addEventListener("keydown",event => {
+ if (event.key === "Escape") closeProfile();
+});
 
 loadPlayers();
 </script>
